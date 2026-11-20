@@ -1,3 +1,4 @@
+
 package com.example.fitcontrol.controller;
 
 import com.example.fitcontrol.model.Usuario;
@@ -10,7 +11,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -34,10 +34,21 @@ public class PerfilController {
     // Obtener correo del usuario autenticado
     private String obtenerEmail(Authentication authentication) {
 
+        if (authentication == null ||
+                !authentication.isAuthenticated()) {
+            return null;
+        }
+
         Object principal = authentication.getPrincipal();
 
         if (principal instanceof OidcUser) {
             return ((OidcUser) principal).getEmail();
+        }
+
+        if (principal instanceof OAuth2User) {
+            return principal instanceof OidcUser
+                    ? ((OidcUser) principal).getEmail()
+                    : ((OAuth2User) principal).getAttribute("email");
         }
 
         if (principal instanceof UserDetails) {
@@ -49,11 +60,15 @@ public class PerfilController {
 
     // CONSULTAR INFORMACIÓN DEL USUARIO
     @GetMapping
-    @Transactional(readOnly = true)
     public ResponseEntity<?> consultarPerfil(
             Authentication authentication) {
 
         String email = obtenerEmail(authentication);
+
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("mensaje", "Sesión no válida"));
+        }
 
         Usuario usuario = usuarioRepository
                 .findByEmail(email.trim().toLowerCase())
@@ -78,14 +93,18 @@ public class PerfilController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // GUARDAR INFORMACIÓN POR PRIMERA VEZ
+    // GUARDAR O ACTUALIZAR INFORMACIÓN DEL USUARIO
     @PostMapping
-    @Transactional 
     public ResponseEntity<?> guardarPerfil(
             @RequestBody PerfilRequest datos,
             Authentication authentication) {
 
         String email = obtenerEmail(authentication);
+
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("mensaje", "Sesión no válida"));
+        }
 
         Usuario usuario = usuarioRepository
                 .findByEmail(email.trim().toLowerCase())
@@ -95,12 +114,6 @@ public class PerfilController {
             return ResponseEntity.status(401)
                     .body(Map.of("mensaje", "Usuario no encontrado"));
         }
-
-        // Evitar registros duplicados
-        /*if (perfilRepository.findByUsuarioId(usuario.getId()).isPresent()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("mensaje", "Ya tienes un perfil registrado"));
-        }*/
 
         // Validaciones básicas
         if (datos == null ||
@@ -113,15 +126,20 @@ public class PerfilController {
             datos.preferencia() == null || datos.preferencia().isBlank()) {
 
             return ResponseEntity.badRequest()
-                    .body(Map.of("mensaje", "Completa correctamente todos los campos"));
+                    .body(Map.of(
+                        "mensaje",
+                        "Completa correctamente todos los campos"
+                    ));
         }
 
-        //InformacionUsuario perfil = new InformacionUsuario();
+        // Buscar perfil existente o crear uno nuevo
         InformacionUsuario perfil = perfilRepository
-            .findByUsuarioId(usuario.getId())
-            .orElseGet(InformacionUsuario::new);
+                .findByUsuarioId(usuario.getId())
+                .orElseGet(InformacionUsuario::new);
 
-        perfil.setUsuario(usuario);
+        // Asociar mediante el identificador del usuario
+        perfil.setUsuarioId(usuario.getId());
+
         perfil.setEdad(datos.edad());
         perfil.setPeso(datos.peso());
         perfil.setSexo(datos.sexo());

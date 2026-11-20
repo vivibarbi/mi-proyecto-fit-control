@@ -8,7 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -23,16 +22,21 @@ public class AuthController {
     private final UsuarioService usuarioService;
     private final UsuarioRepository usuarioRepository;
 
-    public AuthController(UsuarioService usuarioService, UsuarioRepository usuarioRepository) {
+    public AuthController(
+            UsuarioService usuarioService,
+            UsuarioRepository usuarioRepository) {
+
         this.usuarioService = usuarioService;
         this.usuarioRepository = usuarioRepository;
     }
 
+    // REGISTRAR USUARIO
     @PostMapping("/registro")
     public ResponseEntity<?> registrar(
             @RequestBody Map<String, String> datos) {
 
         try {
+
             Usuario usuario = usuarioService.registrarUsuario(
                 datos.get("nombre"),
                 datos.get("email"),
@@ -47,95 +51,90 @@ public class AuthController {
                 ));
 
         } catch (IllegalArgumentException e) {
+
             return ResponseEntity.badRequest()
                 .body(Map.of("error", e.getMessage()));
         }
     }
 
+    // OBTENER TOKEN CSRF
     @GetMapping("/csrf")
     public Map<String, String> csrf(CsrfToken token) {
+
         return Map.of(
             "token", token.getToken(),
             "headerName", token.getHeaderName()
         );
     }
 
-    
-@GetMapping("/me")
-public ResponseEntity<?> obtenerUsuario(Authentication authentication) {
+    // OBTENER USUARIO AUTENTICADO
+    @GetMapping("/me")
+    public ResponseEntity<?> obtenerUsuario(
+            Authentication authentication) {
 
-    if (authentication == null ||
-            !authentication.isAuthenticated() ||
-            "anonymousUser".equals(authentication.getPrincipal())) {
+        if (authentication == null ||
+                !authentication.isAuthenticated() ||
+                "anonymousUser".equals(authentication.getPrincipal())) {
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "Sesión no autenticada"));
-    }
+        }
 
-    String email;
-    Object principal = authentication.getPrincipal();
+        String email;
+        Object principal = authentication.getPrincipal();
 
-    // LOGIN CON GOOGLE
-    if (principal instanceof OidcUser) {
+        // LOGIN CON GOOGLE O OIDC
+        if (principal instanceof OidcUser) {
 
-        OidcUser googleUser = (OidcUser) principal;
+            email = ((OidcUser) principal).getEmail();
 
-        email = googleUser.getEmail();
+        }
+        // LOGIN CON OAUTH2
+        else if (principal instanceof OAuth2User) {
 
-    }
-    // LOGIN CON OAuth2User
-    else if (principal instanceof OAuth2User) {
+            email = ((OAuth2User) principal).getAttribute("email");
 
-        OAuth2User googleUser = (OAuth2User) principal;
+        }
+        // LOGIN TRADICIONAL
+        else if (principal instanceof UserDetails) {
 
-        email = googleUser.getAttribute("email");
-    }
+            email = ((UserDetails) principal).getUsername();
 
-    // LOGIN TRADICIONAL
-    else if (principal instanceof UserDetails) {
+        } else {
 
-        UserDetails usuario = (UserDetails) principal;
+            email = authentication.getName();
+        }
 
-        email = usuario.getUsername();
+        if (email == null || email.isBlank()) {
 
-    }
-    else {
-
-        email = authentication.getName();
-
-    }
-
-    if (email == null || email.isBlank()) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "No se pudo obtener el correo"));
-    }
+        }
 
-    email = email.trim().toLowerCase();
+        email = email.trim().toLowerCase();
 
-    Usuario usuario = usuarioRepository.findByEmail(email)
-            .orElse(null);
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElse(null);
 
-    if (usuario == null) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+        if (usuario == null) {
+
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of(
                     "error", "Usuario no encontrado",
                     "email", email
                 ));
-    }
+        }
 
-    String nombre = usuario.getNombre();
+        String nombre = usuario.getNombre();
 
-    if (nombre == null || nombre.isBlank()) {
-        nombre = usuario.getEmail();
-    }
+        if (nombre == null || nombre.isBlank()) {
+            nombre = usuario.getEmail();
+        }
 
-    return ResponseEntity.ok(Map.of(
+        return ResponseEntity.ok(Map.of(
             "id", usuario.getId(),
             "nombre", nombre,
             "email", usuario.getEmail()
-    ));
+        ));
+    }
 }
-
-
-}
-

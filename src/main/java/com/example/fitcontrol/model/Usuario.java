@@ -1,16 +1,9 @@
 package com.example.fitcontrol.model;
-
-import jakarta.persistence.*;
   
-@Entity
-@Table(name = "usuarios")
 public class Usuario {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
     private String email;
 
     private String nombre;
@@ -45,6 +38,10 @@ public class Usuario {
         return proveedor;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
     public void setEmail(String email) {
         this.email = email;
     }

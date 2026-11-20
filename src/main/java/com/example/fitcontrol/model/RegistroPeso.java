@@ -1,40 +1,25 @@
 package com.example.fitcontrol.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDate;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
-@Entity
-@Table(
-    name = "registro_peso",
-    uniqueConstraints = {
-        @UniqueConstraint(
-            columnNames = {"usuario_id", "fecha"}
-        )
-    }
-)
 
 public class RegistroPeso {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private double peso;
 
     private LocalDate fecha;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id", nullable = false)
-    private Usuario usuario;
+    /*private Usuario usuario;*/
+    private Long usuarioId;
 
     public RegistroPeso() {
     }
 
-    public RegistroPeso(double peso, Usuario usuario, LocalDate fecha) {
+    public RegistroPeso(double peso, Long usuarioId, LocalDate fecha) {
         this.peso = peso;
         this.fecha = fecha;
-        this.usuario = usuario;
+        this.usuarioId = usuarioId;
     }
 
     public Long getId() {
@@ -49,16 +34,23 @@ public class RegistroPeso {
         return fecha;
     }
 
-    @JsonIgnore
-    public Usuario getUsuario() {
-        return usuario;
+    public Long getUsuarioId() {
+        return usuarioId;
     }
+
+    public void setId(Long id) {
+        this.id = id;
+    }    
 
     public void setPeso(double peso) {
         this.peso = peso;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
+    }
+
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
     }
 }

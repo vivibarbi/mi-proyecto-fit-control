@@ -1,29 +1,19 @@
 package com.example.fitcontrol.model;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 
-@Entity
-@Table(name = "informacion_usuarios")
 public class InformacionUsuario {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Un perfil pertenece a un único usuario
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id", nullable = false, unique = true)
-    private Usuario usuario;
+    private Long usuarioId;
 
     private Integer edad;
 
-    @Column(precision = 5, scale = 2)
     private BigDecimal peso;
 
     private String sexo;
 
-    @Column(precision = 5, scale = 2)
     private BigDecimal altura;
 
     private String pais;
@@ -37,12 +27,16 @@ public class InformacionUsuario {
         return id;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public Long getUsuarioId() {
+        return usuarioId;
+    }
+
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
     }
 
     public Integer getEdad() {

@@ -91,14 +91,17 @@ async function cargarRegistros() {
     const registros = await respuesta.json();
 
     // Comprobar si ya registró su peso hoy
-    const hoy = new Date().toLocaleDateString("en-CA");
+    const fechaActual = new Date();
 
-    const registroHoy = registros.some(registro => {
+    const hoy = [
+        fechaActual.getFullYear(),
+        String(fechaActual.getMonth() + 1).padStart(2, "0"),
+        String(fechaActual.getDate()).padStart(2, "0")
+    ].join("-");
 
-        const fecha = registro.fecha;
-            return fecha === hoy ||
-               fecha === new Date().toLocaleDateString("es-BO");
-        });
+    const registroHoy = registros.some(registro =>
+        registro.fecha === hoy
+    );
 
         // Ocultar formulario si ya registró hoy
     document.getElementById("pesoForm").hidden = registroHoy;

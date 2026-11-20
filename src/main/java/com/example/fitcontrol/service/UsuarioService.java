@@ -5,7 +5,6 @@ import com.example.fitcontrol.repository.UsuarioRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UsuarioService {
@@ -20,7 +19,6 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Transactional
     public Usuario registrarUsuario(
             String nombre,
             String email,
@@ -35,10 +33,11 @@ public class UsuarioService {
             );
         }
 
-        // Normalizar correo
+        // Normalizar datos
+        nombre = nombre.trim();
         email = email.trim().toLowerCase();
 
-        // Comprobar si existe
+        // Comprobar si el correo ya existe
         if (usuarioRepository.existsByEmail(email)) {
             throw new IllegalArgumentException(
                 "Este correo ya está registrado."
@@ -48,17 +47,17 @@ public class UsuarioService {
         // Crear usuario
         Usuario usuario = new Usuario();
 
-        usuario.setNombre(nombre.trim());
+        usuario.setNombre(nombre);
         usuario.setEmail(email);
 
-        // Cifrar contraseña
+        // Guardar la contraseña cifrada (hash BCrypt)
         usuario.setPassword(
             passwordEncoder.encode(password)
         );
 
         usuario.setProveedor("LOCAL");
 
-        // Guardar en PostgreSQL
+        // Guardar en el archivo JSON
         return usuarioRepository.save(usuario);
     }
 }

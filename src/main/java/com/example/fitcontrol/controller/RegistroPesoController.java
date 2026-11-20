@@ -12,7 +12,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.LocalDate;
 import java.util.Map;
@@ -80,7 +79,7 @@ public class RegistroPesoController {
         }
 
         List<RegistroPeso> registros =
-            registroRepository.findByUsuario_IdOrderByFechaAsc(
+            registroRepository.findByUsuarioIdOrderByFechaAsc(
                 usuario.getId()
             );
 
@@ -124,7 +123,7 @@ public class RegistroPesoController {
 
         LocalDate hoy = LocalDate.now();
 
-        if (registroRepository.existsByUsuario_IdAndFecha(
+        if (registroRepository.existsByUsuarioIdAndFecha(
                 usuario.getId(), hoy)) {
 
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -134,28 +133,20 @@ public class RegistroPesoController {
                 ));
         }
 
-        RegistroPeso registro = new RegistroPeso(peso, usuario, hoy);
+        RegistroPeso registro = new RegistroPeso(
+            peso,
+            usuario.getId(),
+            hoy
+        );
 
-        try {
+        RegistroPeso guardado = registroRepository.save(registro);
 
-            RegistroPeso guardado =
-                registroRepository.saveAndFlush(registro);
-
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of(
-                    "mensaje", "Peso registrado correctamente",
-                    "id", guardado.getId(),
-                    "peso", guardado.getPeso(),
-                    "fecha", guardado.getFecha().toString()
-                ));
-
-        } catch (DataIntegrityViolationException e) {
-
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(Map.of(
-                    "error",
-                    "No se pudo registrar el peso. Verifica si ya existe un registro para hoy."
-                ));
-        }
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(Map.of(
+                "mensaje", "Peso registrado correctamente",
+                "id", guardado.getId(),
+                "peso", guardado.getPeso(),
+                "fecha", guardado.getFecha().toString()
+            ));
     }
 }
