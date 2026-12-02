@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FITCONTROL | Entrenamiento en vivo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="icon" type="image/x-icon" href="/images/icono.ico">
+
+    <style>
+        
+        body {
+            padding-bottom: 115px;
+        }
+
+        .temporizadores-flotantes {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(580px, calc(100% - 16px));
+            z-index: 1050;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 123, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .temporizador-etiqueta {
+            font-size: 0.70rem;
+            color: #6c757d;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .temporizador-valor {
+            font-size: 1.55rem;
+            line-height: 1.2;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #17243c;
+        }
+
+        #cronometroEntrenamiento {
+            color: #3985f6;
+        }
+
+        .controles-principales,
+        .controles-descanso {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .controles-principales .btn,
+        .controles-descanso .btn {
+            font-size: 0.76rem;
+            padding: 6px 9px;
+            border-radius: 8px;
+            min-width: 0;
+            white-space: nowrap;
+        }
+
+        .configuracion-descanso {
+            margin-top: 7px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+
+        .configuracion-descanso summary {
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .configuracion-descanso .form-control {
+            max-width: 100px;
+            margin: 5px auto;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 576px) {
+
+            body {
+                padding-bottom: 120px;
+            }
+
+            .temporizadores-flotantes {
+                padding: 9px 5px;
+            }
+
+            .temporizador-valor {
+                font-size: 1.3rem;
+            }
+
+            .temporizador-etiqueta {
+                font-size: 0.62rem;
+            }
+
+            .controles-principales,
+            .controles-descanso {
+                gap: 4px;
+                margin-top: 6px;
+            }
+
+            .controles-principales .btn,
+            .controles-descanso .btn {
+                font-size: 0.68rem;
+                padding: 6px 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="fc-nav">
+
+        <a href="/dashboard.html" class="fc-logo">
+            FIT<span>CONTROL</span>
+        </a>
+
+        <div class="fc-links">
+            <a href="/entrenamiento.html">VOLVER A ENTRENAMIENTO</a>
+
+            <a href="#" onclick="cerrarSesion(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                CERRAR SESIÓN
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="fc-section-title text-center mb-4">
+            <span>FITCONTROL</span>
+            <h1>ENTRENAMIENTO EN VIVO</h1>
+
+            <p>
+                Hola, <strong id="nombreUsuario">Usuario</strong>.
+                Tu entrenamiento comienza aquí.
+            </p>
+        </div>
+
+        <!-- SELECCIÓN DE RUTINA -->
+
+        <section class="progreso-card p-4 mb-4">
+
+            <h3>Seleccionar rutina</h3>
+
+            <select id="rutinaEnVivo" class="form-select">
+                <option value="">Selecciona una rutina</option>
+            </select>
+
+        </section>
+
+        <!-- EJERCICIOS -->
+
+        <section class="progreso-card p-4 mb-4">
+
+            <h3>Ejercicios de la sesión</h3>
+
+            <div id="ejerciciosEnVivo">
+
+                <p class="text-center">
+                    Selecciona una rutina para cargar sus ejercicios.
+                </p>
+
+            </div>
+
+            <div class="mt-3">
+
+                <label for="nuevoEjercicioEnVivo" class="form-label">
+                    Añadir ejercicio del catálogo
+                </label>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <select id="nuevoEjercicioEnVivo" class="form-select" style="max-width: 400px;">
+                        <option value="">Selecciona un ejercicio</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="button" id="btnAgregarEjercicioEnVivo" class="btn btn-outline-primary mt-3">
+                <i class="fas fa-plus"></i>
+                Añadir ejercicio
+            </button>
+
+        </section>
+
+        <div id="mensajeEntrenamientoEnVivo" role="status" aria-live="polite"></div>
+
+    </main>
+
+
+    <!-- PANEL FLOTANTE DE TEMPORIZADORES -->
+
+
+    <section class="temporizadores-flotantes">
+
+        <div class="row g-2 align-items-center">
+
+            <!-- COLUMNA IZQUIERDA: TIEMPO TOTAL -->
+
+            <div class="col-6 text-center">
+
+                <div class="temporizador-etiqueta">
+                    <i class="fas fa-stopwatch"></i> TIEMPO TOTAL
+                </div>
+
+                <div id="cronometroEntrenamiento" class="temporizador-valor">
+                    00:00:00
+                </div>
+
+                <div class="controles-principales">
+
+                    <button type="button" id="btnIniciarEntrenamiento" class="btn btn-success">
+                        <i class="fas fa-play"></i> START
+                    </button>
+
+                    <button type="button" id="btnFinalizarEntrenamiento" class="btn btn-danger" disabled>
+                        <i class="fas fa-stop"></i> END
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- COLUMNA DERECHA: DESCANSO -->
+
+            <div class="col-6 text-center">
+
+                <div class="temporizador-etiqueta">
+                    <i class="fas fa-clock"></i> DESCANSO
+                </div>
+
+                <div id="cronometroDescanso" class="temporizador-valor">
+                    00:00
+                </div>
+
+                <div class="controles-descanso">
+
+                    <button type="button" id="btnAjustarDescansoMenos" class="btn btn-light">
+                        -15
+                    </button>
+
+                    <button type="button" id="btnAjustarDescansoMas" class="btn btn-light">
+                        +15
+                    </button>
+
+                    <button type="button" id="btnSaltarDescanso" class="btn btn-primary">
+                        Saltar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFIGURACIÓN PLEGABLE -->
+
+        <details class="configuracion-descanso">
+
+            <summary>
+                <i class="fas fa-sliders-h"></i>
+                Configurar descansos
+            </summary>
+
+            <div class="row text-center mt-2">
+
+                <div class="col-6">
+
+                    <label for="descansoSeries" class="form-label">
+                        Entre series (seg.)
+                    </label>
+
+                    <input type="number" id="descansoSeries" class="form-control" min="1" value="90">
+
+                </div>
+
+                <div class="col-6">
+
+                    <label for="descansoEjercicios" class="form-label">
+                        Entre ejercicios (seg.)
+                    </label>
+
+                    <input type="number" id="descansoEjercicios" class="form-control" min="1" value="180">
+
+                </div>
+
+            </div>
+
+            <div class="controles-descanso">
+
+                <button type="button" id="btnIniciarDescanso" class="btn btn-outline-primary">
+                    <i class="fas fa-play"></i> Iniciar
+                </button>
+
+                <button type="button" id="btnDetenerDescanso" class="btn btn-outline-danger">
+                    Detener
+                </button>
+
+            </div>
+
+        </details>
+
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/entrenamiento-en-vivo.js"></script>
+
+</body>
+</html>

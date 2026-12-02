@@ -14,6 +14,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import com.example.fitcontrol.model.SerieRealizada;
 
 @Service
 public class EntrenamientoService {
@@ -161,6 +162,52 @@ public class EntrenamientoService {
 
             // El nombre se obtiene del catálogo para mantenerlo consistente.
             realizado.setNombreEjercicio(ejercicio.getNombre());
+
+
+            // Validar las series individuales, si existen.
+            if (realizado.getSeries() != null && !realizado.getSeries().isEmpty()) {
+
+                for (SerieRealizada serie : realizado.getSeries()) {
+
+                    if (serie == null) {
+                        throw new IllegalArgumentException(
+                                "No puede haber series vacías.");
+                    }
+
+                    if (serie.getNumeroSerie() < 1
+                            || serie.getRepeticiones() < 0
+                            || serie.getPeso() < 0) {
+                        throw new IllegalArgumentException(
+                                "Los datos de las series no son válidos.");
+                    }
+                }
+
+                // Actualizar los datos generales a partir de las series.
+                int seriesCompletadas = 0;
+                int repeticionesTotales = 0;
+                double pesoTotal = 0;
+
+                for (SerieRealizada serie : realizado.getSeries()) {
+                    if (serie.isCompletada()) {
+                        seriesCompletadas++;
+                        repeticionesTotales += serie.getRepeticiones();
+                        pesoTotal += serie.getPeso();
+                    }
+                }
+
+                realizado.setSeriesRealizadas(seriesCompletadas);
+                realizado.setRepeticionesRealizadas(repeticionesTotales);
+
+                realizado.setPesoUtilizado(
+                        seriesCompletadas > 0
+                                ? pesoTotal / seriesCompletadas
+                                : 0
+                );
+                realizado.setCompletado(
+                        seriesCompletadas == realizado.getSeries().size()
+                );
+            }
+
 
             validados.add(realizado);
         }

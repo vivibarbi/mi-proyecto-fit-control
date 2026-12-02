@@ -1,5 +1,8 @@
 package com.example.fitcontrol.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EjercicioRealizado {
 
     private Long ejercicioId;
@@ -8,6 +11,8 @@ public class EjercicioRealizado {
     private int repeticionesRealizadas;
     private double pesoUtilizado;
     private boolean completado;
+
+    private List<SerieRealizada> series = new ArrayList<>();
 
     public EjercicioRealizado() {
     }
@@ -29,4 +34,9 @@ public class EjercicioRealizado {
 
     public boolean isCompletado() { return completado; }
     public void setCompletado(boolean completado) { this.completado = completado; }
+
+    public List<SerieRealizada> getSeries() { return series; }
+    public void setSeries(List<SerieRealizada> series) {
+        this.series = series != null ? series : new ArrayList<>();
+    }
 }

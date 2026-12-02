@@ -1731,9 +1731,13 @@ function mostrarHistorialProgreso(lista) {
         return;
     }
 
-    const entrenamientosOrdenados = [...lista].sort((a, b) =>
-        b.fecha.localeCompare(a.fecha)
-    );
+    const entrenamientosOrdenados = [...lista].sort((a, b) => {
+        const fechaComparacion = b.fecha.localeCompare(a.fecha);
+
+        if (fechaComparacion !== 0) return fechaComparacion;
+
+        return (b.horaInicio || "").localeCompare(a.horaInicio || "");
+    });
 
     entrenamientosOrdenados.forEach(entrenamiento => {
         const tarjeta = document.createElement("div");
@@ -1750,14 +1754,53 @@ function mostrarHistorialProgreso(lista) {
         duracion.textContent =
             `Duración: ${entrenamiento.duracionMinutos || 0} minutos`;
 
-        const ejercicios = document.createElement("p");
-        const cantidadEjercicios =
-            (entrenamiento.ejerciciosRealizados || []).length;
+        const ejerciciosRealizados =
+            entrenamiento.ejerciciosRealizados || [];
 
-        ejercicios.textContent =
-            `Ejercicios realizados: ${cantidadEjercicios}`;
+        const cantidad = document.createElement("p");
+        cantidad.textContent =
+            `Ejercicios realizados: ${ejerciciosRealizados.length}`;
 
-        tarjeta.append(titulo, fecha, duracion, ejercicios);
+        tarjeta.append(titulo, fecha, duracion, cantidad);
+
+        ejerciciosRealizados.forEach(ejercicio => {
+            const bloque = document.createElement("div");
+            bloque.className = "border rounded p-2 mb-2";
+
+            const nombre = document.createElement("h6");
+            nombre.textContent = ejercicio.nombreEjercicio || "Ejercicio";
+
+            bloque.appendChild(nombre);
+
+            if (ejercicio.series && ejercicio.series.length > 0) {
+
+                ejercicio.series.forEach(serie => {
+                    const detalle = document.createElement("p");
+                    detalle.className = "mb-1";
+
+                    detalle.textContent =
+                        `Serie ${serie.numeroSerie}: ` +
+                        `${serie.repeticiones} repeticiones · ` +
+                        `${serie.peso} kg · ` +
+                        (serie.completada ? "Completada" : "No completada");
+
+                    bloque.appendChild(detalle);
+                });
+
+            } else {
+                const detalle = document.createElement("p");
+                detalle.className = "mb-0";
+
+                detalle.textContent =
+                    `${ejercicio.seriesRealizadas || 0} series · ` +
+                    `${ejercicio.repeticionesRealizadas || 0} repeticiones · ` +
+                    `${ejercicio.pesoUtilizado || 0} kg`;
+
+                bloque.appendChild(detalle);
+            }
+
+            tarjeta.appendChild(bloque);
+        });
 
         if (entrenamiento.observaciones) {
             const observaciones = document.createElement("p");
