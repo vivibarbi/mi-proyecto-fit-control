@@ -4,31 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FITCONTROL | Mi progreso</title>
-
-    <link rel="stylesheet" href="/css/estilos.css">
-    <link rel="stylesheet" href="/css/style.css">
+    <title>FITCONTROL | Entrenamiento</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/style.css">
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+          rel="stylesheet">
 
-        <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
-    <link rel="icon" type="image/x-icon" href="images/icono.ico">
+    <link rel="icon" type="image/x-icon" href="/images/icono.ico">
 </head>
 
 <body>
 
-     <!-- NAVEGACIÓN -->
+    <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
 
         <a href="/dashboard.html" class="fc-logo">
@@ -36,11 +31,12 @@
         </a>
 
         <div class="fc-links">
-            <a href="/dashboard.html"> DASHBOARD </a>
+            <a href="/dashboard.html">DASHBOARD</a>
 
-            <a href="#evolucionpeso"> EJERCICIOS </a>
-            <a href="#historialpeso"> RUTINAS </a>
-            <!--<a href="#historialpeso"> AVANCES.. </a>-->
+            <a href="#ejercicios">EJERCICIOS</a>
+            <a href="#rutinas">RUTINAS</a>
+            <a href="#entrenamiento">ENTRENAMIENTO</a>
+            <a href="#rendimiento">MI RENDIMIENTO</a>
 
             <a href="#" onclick="cerrarSesion(); return false;">
                 <i class="fas fa-sign-out-alt"></i>
@@ -50,7 +46,8 @@
 
     </nav>
 
-        <!-- PORTADA -->
+
+    <!-- PORTADA -->
     <header class="fc-hero" id="inicio">
 
         <img src="/images/fitness-hero.jpg"
@@ -67,12 +64,12 @@
 
             <p>
                 Hola, <strong id="nombreUsuario">Usuario</strong>.
-                Nos alegra tenerte de vuelta.
-                Sigue trabajando para alcanzar tus objetivos.
+                Organiza tus rutinas, registra tus entrenamientos
+                y alcanza tus objetivos.
             </p>
 
-            <a href="#progreso-container" class="fc-button">
-                MIS RUTINAS 
+            <a href="#rutinas" class="fc-button">
+                MIS RUTINAS
                 <i class="fas fa-arrow-right"></i>
             </a>
 
@@ -80,53 +77,566 @@
 
     </header>
 
-    <main class="progreso-container" id="progreso-container">
 
+    <main class="progreso-container" id="progreso-container">
 
         <div class="fc-section-title">
             <span>FITCONTROL</span>
 
-            <h1>MI PROGRESO</h1>
+            <h1>MI ENTRENAMIENTO</h1>
 
             <p>
-                Registra tu peso diariamente y observa
-                cómo evoluciona tu condición física.
+                Crea ejercicios, organiza tus rutinas,
+                registra tus sesiones y consulta tu rendimiento.
             </p>
         </div>
 
 
-        <!-- REGISTRAR PESO -->
-        <section class="progreso-card"  id="registroPeso">
+        <!-- ================================= -->
+        <!-- SECCIÓN 1: EJERCICIOS -->
+        <!-- ================================= -->
+
+        <section class="progreso-card" id="ejercicios">
+
+            <div class="fc-section-title">
+                <span>CATÁLOGO</span>
+                <h2>EJERCICIOS</h2>
+
+                <p>
+                    Consulta los ejercicios disponibles
+                    y crea tus propios ejercicios personalizados.
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+
+                <button type="button" class="btn btn-primary"
+                        id="btnMostrarFormularioEjercicio">
+                    <i class="fas fa-plus"></i>
+                    Crear ejercicio
+                </button>
+
+                <button type="button" class="btn btn-outline-primary"
+                        id="btnMostrarCatalogo">
+                    <i class="fas fa-dumbbell"></i>
+                    Ver ejercicios
+                </button>
+
+                <button type="button" class="btn btn-outline-secondary"
+                        id="btnMostrarMisEjercicios">
+                    <i class="fas fa-user"></i>
+                    Mis ejercicios
+                </button>
+
+            </div>
 
 
+            <!-- FORMULARIO DE EJERCICIO -->
+
+            <div id="formularioEjercicio" class="mb-4" hidden>
+
+                <h3>Crear ejercicio personalizado</h3>
+
+                <form id="formCrearEjercicio">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="nombreEjercicio" class="form-label">
+                                Nombre
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="nombreEjercicio" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="grupoMuscular" class="form-label">
+                                Grupo muscular
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="grupoMuscular" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="musculoPrincipal" class="form-label">
+                                Músculo principal
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="musculoPrincipal">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="musculosSecundarios" class="form-label">
+                                Músculos secundarios
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="musculosSecundarios">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="equipamiento" class="form-label">
+                                Equipamiento
+                            </label>
+
+                            <input type="text" class="form-control"
+                                   id="equipamiento">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="tipoEjercicio" class="form-label">
+                                Tipo de ejercicio
+                            </label>
+
+                            <select class="form-select"
+                                    id="tipoEjercicio" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Fuerza">Fuerza</option>
+                                <option value="Cardio">Cardio</option>
+                                <option value="Flexibilidad">Flexibilidad</option>
+                                <option value="Resistencia">Resistencia</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="nivelDificultad" class="form-label">
+                                Nivel de dificultad
+                            </label>
+
+                            <select class="form-select"
+                                    id="nivelDificultad">
+                                <option value="">Seleccionar</option>
+                                <option value="Principiante">Principiante</option>
+                                <option value="Intermedio">Intermedio</option>
+                                <option value="Avanzado">Avanzado</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="urlImagen" class="form-label">
+                                URL de imagen
+                            </label>
+
+                            <input type="url" class="form-control"
+                                   id="urlImagen">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="descripcionEjercicio" class="form-label">
+                                Descripción
+                            </label>
+
+                            <textarea class="form-control"
+                                      id="descripcionEjercicio"
+                                      rows="2"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="instruccionesEjercicio" class="form-label">
+                                Instrucciones
+                            </label>
+
+                            <textarea class="form-control"
+                                      id="instruccionesEjercicio"
+                                      rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3 d-flex gap-2">
+
+                        <button type="submit" class="btn btn-success">
+                            Guardar ejercicio
+                        </button>
+
+                        <button type="button" class="btn btn-secondary"
+                                id="btnCancelarEjercicio">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div id="mensajeEjercicios" class="mb-3"
+                 role="status" aria-live="polite"></div>
+
+            <!-- LISTADO DE EJERCICIOS -->
+
+            <div id="listaEjercicios" class="row g-3">
+
+                <p class="text-center">
+                    Cargando ejercicios...
+                </p>
+
+            </div>
 
         </section>
 
 
-        <!-- GRAFICO -->
-        <section class="progreso-card" id="evolucionpeso">
+        <!-- SECCIÓN 2: RUTINAS -->
+        
 
+        <section class="progreso-card mt-4" id="rutinas">
+
+            <div class="fc-section-title">
+                <span>PLANIFICACIÓN</span>
+                <h2>MIS RUTINAS</h2>
+                <p> Organiza tus ejercicios y crea planes de entrenamiento personalizados. </p>
+            </div>
+
+
+            <div class="text-center mb-4">
+
+                <button type="button" class="btn btn-primary" id="btnMostrarFormularioRutina">
+                    <i class="fas fa-plus"></i> Crear rutina
+                </button>
+
+            </div>
+
+            <!-- FORMULARIO DE RUTINA -->
+            <div id="formularioRutina" hidden>
+
+                <h3>Crear o editar rutina</h3>
+
+                <form id="formCrearRutina">
+
+                    <div class="mb-3">
+
+                        <label for="nombreRutina" class="form-label">
+                            Nombre de la rutina
+                        </label>
+
+                        <input type="text" class="form-control"
+                               id="nombreRutina" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="descripcionRutina" class="form-label">
+                            Descripción
+                        </label>
+                        <textarea class="form-control" id="descripcionRutina" rows="2"></textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Días de entrenamiento
+                        </label>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <label><input type="checkbox" name="diasRutina" value="Lunes"> Lunes</label>
+                            <label><input type="checkbox" name="diasRutina" value="Martes"> Martes</label>
+                            <label><input type="checkbox" name="diasRutina" value="Miércoles"> Miércoles</label>
+                            <label><input type="checkbox" name="diasRutina" value="Jueves"> Jueves</label>
+                            <label><input type="checkbox" name="diasRutina" value="Viernes"> Viernes</label>
+                            <label><input type="checkbox" name="diasRutina" value="Sábado"> Sábado</label>
+                            <label><input type="checkbox" name="diasRutina" value="Domingo"> Domingo</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <h4>Ejercicios de la rutina</h4>
+
+                    <div id="ejerciciosRutina">
+
+                        <p>
+                            Selecciona los ejercicios que formarán
+                            parte de tu rutina.
+                        </p>
+
+                    </div>
+
+                    <button type="button" class="btn btn-outline-primary mt-3"
+                            id="btnAgregarEjercicioRutina">
+                        <i class="fas fa-plus"></i>
+                        Añadir ejercicio
+                    </button>
+
+
+                    <div class="mt-4 d-flex gap-2">
+
+                        <button type="submit" class="btn btn-success">
+                            Guardar rutina
+                        </button>
+
+                        <button type="button" class="btn btn-secondary"
+                                id="btnCancelarRutina">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div id="mensajeRutinas" class="my-3"
+                 role="status" aria-live="polite"></div>
+
+            <div id="listaRutinas" class="row g-3">
+
+                <p class="text-center">
+                    Cargando rutinas...
+                </p>
+
+            </div>
 
         </section>
 
 
-        <!-- HISTORIAL -->
-        <section class="progreso-card" id="historialpeso">
+        
+        <!-- SECCIÓN 3: ENTRENAMIENTO -->
+        
+
+        <section class="progreso-card mt-4" id="entrenamiento">
+
+            <div class="fc-section-title">
+                <span>ACTIVIDAD</span>
+                <h2>REGISTRAR ENTRENAMIENTO</h2>
+
+                <p>
+                    Registra los ejercicios realizados,
+                    las series, repeticiones y pesos utilizados.
+                </p>
+            </div>
+
+
+            <form id="formRegistrarEntrenamiento">
+
+                <div class="mb-3">
+
+                    <label for="rutinaSeleccionada" class="form-label">
+                        Seleccionar rutina
+                    </label>
+
+                    <select class="form-select" id="rutinaSeleccionada">
+                        <option value="">Entrenamiento libre</option>
+                    </select>
+
+                </div>
+
+
+                <div class="row g-3 mb-3">
+
+                    <div class="col-md-4">
+
+                        <label for="fechaEntrenamiento" class="form-label">
+                            Fecha
+                        </label>
+
+                        <input type="date" class="form-control"
+                               id="fechaEntrenamiento" required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label for="horaInicio" class="form-label">
+                            Hora de inicio
+                        </label>
+
+                        <input type="time" class="form-control"
+                               id="horaInicio">
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label for="horaFin" class="form-label">
+                            Hora de finalización
+                        </label>
+
+                        <input type="time" class="form-control"
+                               id="horaFin">
+
+                    </div>
+
+                </div>
+
+
+                <h4>Ejercicios realizados</h4>
+
+                <div id="ejerciciosEntrenamiento">
+
+                    <p>
+                        Selecciona una rutina o añade ejercicios
+                        para comenzar.
+                    </p>
+
+                </div>
+
+
+                <button type="button" class="btn btn-outline-primary mt-3"
+                        id="btnAgregarEjercicioEntrenamiento">
+                    <i class="fas fa-plus"></i>
+                    Añadir ejercicio
+                </button>
+
+
+                <div class="mt-3">
+
+                    <label for="observaciones" class="form-label">
+                        Observaciones
+                    </label>
+
+                    <textarea class="form-control"
+                              id="observaciones"
+                              rows="3"></textarea>
+
+                </div>
+
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i>
+                        Guardar entrenamiento
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div id="mensajeEntrenamiento" class="mt-3"
+                 role="status" aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- SECCIÓN 4: RENDIMIENTO -->
+        <!-- ================================= -->
+
+        <section class="progreso-card mt-4" id="rendimiento">
+
+            <div class="fc-section-title">
+                <span>ESTADÍSTICAS</span>
+                <h2>MI RENDIMIENTO</h2>
+
+                <p>
+                    Consulta tu actividad física y observa
+                    cómo evolucionan tus entrenamientos.
+                </p>
+            </div>
+
+
+            <div class="mb-4">
+
+                <label for="fechaConsultaProgreso" class="form-label">
+                    Seleccionar semana
+                </label>
+
+                <input type="date" class="form-control"
+                       id="fechaConsultaProgreso">
+
+                <button type="button" class="btn btn-primary mt-2"
+                        id="btnConsultarProgreso">
+                    Consultar progreso semanal
+                </button>
+
+            </div>
+
+
+            <!-- RESUMEN DE ESTADÍSTICAS -->
+
+            <div id="resumenProgreso" class="row g-3 mb-4">
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-center">
+                        <h5>Entrenamientos</h5>
+                        <strong id="totalEntrenamientos">0</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-center">
+                        <h5>Ejercicios</h5>
+                        <strong id="totalEjercicios">0</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-center">
+                        <h5>Series</h5>
+                        <strong id="totalSeries">0</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-center">
+                        <h5>Volumen total</h5>
+                        <strong id="volumenTotal">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- GRÁFICO -->
+
+            <div class="mt-4">
+
+                <canvas id="graficoRendimiento"></canvas>
+
+            </div>
+
+
+            <!-- HISTORIAL -->
+
+            <h3 class="mt-5">Historial de entrenamientos</h3>
+
+            <div id="historialEntrenamientos">
+
+                <p class="text-center">
+                    Cargando historial...
+                </p>
+
+            </div>
 
         </section>
 
     </main>
 
-        <!-- PIE DE PÁGINA -->
+
+    <!-- PIE DE PÁGINA -->
+
     <section id="contacto">
 
         <footer class="fc-footer">
+
             <h2>FIT<span>CONTROL</span></h2>
-            <p> · Logra tus metas · </p>
-            <small>CONTACTO: viviana.kitty.nvtr@gmail.com © 2026</small>
+
+            <p>· Logra tus metas ·</p>
+
+            <small>
+                CONTACTO: viviana.kitty.nvtr@gmail.com © 2026
+            </small>
+
         </footer>
 
     </section>
+
+
+    <!-- LIBRERÍAS Y JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script src="/js/entrenamiento.js"></script>
 

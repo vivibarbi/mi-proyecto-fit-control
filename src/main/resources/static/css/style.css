@@ -721,6 +721,7 @@ button:hover {
 .card-blue {
     background: linear-gradient(145deg, #292929, #151515);
     border-color: #e50914;
+    color: white;
 }
 
 .card:nth-child(2),
@@ -1205,6 +1206,7 @@ button:hover {
 
         .progreso-card h2 {
             margin-bottom: 20px;
+            color: black;
         }
 
         .peso-input {
@@ -1235,3 +1237,330 @@ button:hover {
             }
         }
     
+
+
+/* CATALOGO DE EJERCICIOS */
+
+
+/* Lista numerada de ejercicios */
+#listaRutinas .card ul {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    padding: 12px 12px 12px 38px;
+    margin-top: 8px;
+    border-left: 3px solid #e50914;
+
+    list-style-type: decimal;
+    text-align: left;
+}
+
+#listaRutinas .card ul li {
+    color: #eeeeee !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.8;
+    padding: 3px 0;
+    text-align: left;
+}
+
+#listaRutinas .card ul li::marker {
+    color: #ff555d;
+    font-weight: 800;
+}
+
+
+/* Columnas generadas por Bootstrap */
+#listaEjercicios > * {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Tarjetas */
+#listaEjercicios .card {
+    height: 100%;
+    min-height: 0;
+    background: linear-gradient(145deg, #202020, #111111) !important;
+    border: 1px solid #383838 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    text-align: left !important;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .22);
+    transition: .25s ease;
+}
+
+/* Efecto al pasar el ratón */
+#listaEjercicios .card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914 !important;
+    box-shadow: 0 9px 22px rgba(229, 9, 20, .16);
+}
+
+/* Cuerpo de la tarjeta */
+#listaEjercicios .card-body {
+    padding: 17px !important;
+    color: #ffffff !important;
+}
+
+/* Títulos */
+#listaEjercicios .card-title,
+#listaEjercicios .card h3,
+#listaEjercicios .card h4,
+#listaEjercicios .card h5 {
+    color: #ffffff !important;
+    font-family: 'Roboto', sans-serif;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.35;
+    margin-bottom: 12px !important;
+}
+
+/* Descripciones y datos */
+#listaEjercicios .card p {
+    color: #bfc3c9 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.6;
+    margin-bottom: 7px !important;
+}
+
+/* Etiquetas destacadas */
+#listaEjercicios .card strong {
+    color: #ff555d !important;
+    font-weight: 700;
+}
+
+/* Imágenes, si las tarjetas las incluyen */
+#listaEjercicios .card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+/* Etiquetas de personalizado */
+#listaEjercicios .badge {
+    font-size: 10px !important;
+    font-weight: 700;
+    padding: 5px 9px !important;
+    border-radius: 20px !important;
+}
+
+/* Botones de las tarjetas */
+#listaEjercicios .card button {
+    width: auto !important;
+    padding: 7px 12px !important;
+    margin: 10px 5px 0 0 !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    box-shadow: none !important;
+    transition: .2s ease;
+}
+
+#listaEjercicios .card button:hover {
+    transform: translateY(-2px);
+}
+
+/* Botones Bootstrap */
+#listaEjercicios .btn-primary {
+    background: #1769aa !important;
+    border-color: #318bd4 !important;
+    color: white !important;
+}
+
+#listaEjercicios .btn-danger {
+    background: #b91c2b !important;
+    border-color: #ed3948 !important;
+    color: white !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #listaEjercicios {
+        grid-template-columns: 1fr;
+        gap: 13px !important;
+    }
+
+    #listaEjercicios .card-body {
+        padding: 14px !important;
+    }
+}
+
+
+
+/*    SECCIÓN DE RUTINAS */
+
+/* Panel principal */
+#rutinas {
+    background: white;
+    border: 1px solid #3b3b3b;
+    border-top: 3px solid #e50914;
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+/* Títulos */
+#rutinas h2,
+#rutinas h3,
+#rutinas h4,
+#rutinas h5 {
+    color: black;
+}
+
+/* Texto descriptivo */
+#rutinas p {
+    color: #c4c4c4;
+}
+
+/* Etiquetas */
+#rutinas label {
+    color: #eeeeee !important;
+}
+
+/* Campos del formulario */
+#rutinas input:not([type="checkbox"]),
+#rutinas select,
+#rutinas textarea {
+    background: #101010 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+    border-radius: 8px;
+}
+
+#rutinas input:focus,
+#rutinas select:focus,
+#rutinas textarea:focus {
+    border-color: #e50914 !important;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, .18) !important;
+}
+
+/* Casillas de días */
+#rutinas input[type="checkbox"] {
+    width: auto !important;
+    accent-color: #e50914;
+}
+
+/* Tarjetas de rutinas */
+#listaRutinas .card {
+    background: linear-gradient(145deg, #242424, #121212) !important;
+    color: #ffffff !important;
+    border: 1px solid #454545 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .3);
+    transition: .25s ease;
+}
+
+#listaRutinas .card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914 !important;
+    box-shadow: 0 8px 22px rgba(229, 9, 20, .16);
+}
+
+/* Interior de las tarjetas */
+#listaRutinas .card-body {
+    padding: 20px !important;
+    color: #ffffff !important;
+}
+
+/* Nombre de la rutina */
+#listaRutinas .card-title {
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* Información de la rutina */
+#listaRutinas .card p {
+    color: #c9c9c9 !important;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Lista de ejercicios */
+#listaRutinas .card ul,
+#listaRutinas .card li {
+    color: #e0e0e0 !important;
+    font-size: 12px;
+}
+
+/* Destacar pesos y repeticiones */
+#listaRutinas .card strong {
+    color: #ff555d !important;
+}
+
+/* Botones de las tarjetas */
+#listaRutinas .card button,
+#listaRutinas .card .btn {
+    background: linear-gradient(135deg, #e50914, #a8000a) !important;
+    color: #ffffff !important;
+    border: 1px solid #ff303b !important;
+    border-radius: 7px !important;
+    padding: 7px 13px !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+#listaRutinas .card button:hover,
+#listaRutinas .card .btn:hover {
+    background: #ff202b !important;
+    transform: translateY(-2px);
+}
+
+/* Botones de la sección */
+#rutinas .btn-primary,
+#rutinas .btn-success {
+    background: linear-gradient(135deg, #e50914, #a8000a) !important;
+    border: 1px solid #ff303b !important;
+    color: #ffffff !important;
+}
+
+#rutinas .btn-primary:hover,
+#rutinas .btn-success:hover {
+    background: #ff202b !important;
+    box-shadow: 0 5px 15px rgba(229, 9, 20, .25);
+}
+
+/* Botón secundario */
+#rutinas .btn-secondary {
+    background: #333333 !important;
+    border: 1px solid #666666 !important;
+    color: #ffffff !important;
+}
+
+/* Botón añadir ejercicio */
+#rutinas .btn-outline-primary {
+    color: #ff555d !important;
+    border-color: #e50914 !important;
+    background: transparent !important;
+}
+
+#rutinas .btn-outline-primary:hover {
+    background: #e50914 !important;
+    color: #ffffff !important;
+}
+
+/* Filas de ejercicios dentro del formulario */
+#ejerciciosRutina .ejercicio-rutina {
+    background: #191919 !important;
+    border: 1px solid #444444 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 10px;
+    padding: 15px !important;
+}
+
+/* Mensajes */
+#mensajeRutinas.text-success {
+    color: #ff555d !important;
+}
+
+#mensajeRutinas.text-danger {
+    color: #ff555d !important;
+}
