@@ -1,0 +1,105 @@
+/* FITCONTROL - Temporizadores flotantes de entrenamiento en vivo */
+body {
+            padding-bottom: 115px;
+        }
+
+        .temporizadores-flotantes {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(580px, calc(100% - 16px));
+            z-index: 1050;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 123, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .temporizador-etiqueta {
+            font-size: 0.70rem;
+            color: #6c757d;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .temporizador-valor {
+            font-size: 1.55rem;
+            line-height: 1.2;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #17243c;
+        }
+
+        #cronometroEntrenamiento {
+            color: #3985f6;
+        }
+
+        .controles-principales,
+        .controles-descanso {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .controles-principales .btn,
+        .controles-descanso .btn {
+            font-size: 0.76rem;
+            padding: 6px 9px;
+            border-radius: 8px;
+            min-width: 0;
+            white-space: nowrap;
+        }
+
+        .configuracion-descanso {
+            margin-top: 7px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+
+        .configuracion-descanso summary {
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .configuracion-descanso .form-control {
+            max-width: 100px;
+            margin: 5px auto;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 576px) {
+
+            body {
+                padding-bottom: 120px;
+            }
+
+            .temporizadores-flotantes {
+                padding: 9px 5px;
+            }
+
+            .temporizador-valor {
+                font-size: 1.3rem;
+            }
+
+            .temporizador-etiqueta {
+                font-size: 0.62rem;
+            }
+
+            .controles-principales,
+            .controles-descanso {
+                gap: 4px;
+                margin-top: 6px;
+            }
+
+            .controles-principales .btn,
+            .controles-descanso .btn {
+                font-size: 0.68rem;
+                padding: 6px 5px;
+            }
+        }
