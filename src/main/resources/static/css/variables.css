@@ -1,0 +1,15 @@
+/* FITCONTROL - Variables globales
+   Paleta principal: rojo, negro y blanco. */
+:root {
+    --background: #090909;
+    --panel: #171717;
+    --panel-dark: #101010;
+    --green: #e50914;
+    --green-light: #ff3038;
+    --blue: #e50914;
+    --yellow: #ff3038;
+    --purple: #b50912;
+    --text: #ffffff;
+    --muted: #bdbdbd;
+}
+
