@@ -1,0 +1,1568 @@
+/* FITCONTROL - Componentes y estilos compartidos.
+   Se conserva el orden original de las reglas para respetar la cascada existente.
+   Próxima etapa: separar reglas específicas de cada página tras validar visualmente. */
+/* ===== ELEMENTOS NUEVOS DE FITCONTROL ===== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 span,
+.site-footer h2 span {
+    color: #00e99a;
+}
+
+.brand-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.hero-description {
+    color: #a9bdd0;
+    font-size: 14px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+}
+
+.section-heading p {
+    color: #a9bdd0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.heading-icon {
+    font-size: 30px;
+}
+
+.form-field {
+    min-width: 0;
+}
+
+.form-actions {
+    text-align: center;
+}
+
+.form-actions button {
+    min-width: 280px;
+    margin: 15px;
+}
+
+.result-icon,
+.macro-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.card small {
+    color: white;
+    opacity: 0.85;
+}
+
+.card-blue {
+    background: linear-gradient(135deg, #087ff5, #083fbd);
+}
+
+.card-green {
+    background: linear-gradient(135deg, #00a978, #075a56);
+}
+
+.card-orange {
+    background: linear-gradient(135deg, #f7a900, #d94a00);
+}
+
+.card-purple {
+    background: linear-gradient(135deg, #9138ef, #4b0bb5);
+}
+
+.formulas {
+    margin-bottom: 25px;
+}
+
+.formulas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulas-header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.formulas-header h2 {
+    font-size: 30px;
+}
+
+.formulas-header p {
+    color: #a9bdd0;
+}
+
+.formulas-tag {
+    color: #00e99a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.formula-card {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(145deg, #142d47, #0c1e32);
+    border: 1px solid rgba(85, 174, 255, 0.22);
+    border-radius: 17px;
+    transition: transform 0.25s;
+}
+
+.formula-card:hover {
+    transform: translateY(-3px);
+}
+
+.formula-number {
+    color: #00e99a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.formula-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.formula-content h3 {
+    color: white;
+    font-size: 19px;
+}
+
+.formula-content p {
+    color: #b7c9d9;
+    line-height: 1.7;
+}
+
+.formula-box {
+    padding: 17px;
+    margin: 15px 0;
+    background: #071729;
+    border: 1px solid rgba(0, 233, 154, 0.2);
+    border-radius: 12px;
+}
+
+.formula-box strong {
+    color: #62ffc0;
+}
+
+.formula-box small {
+    color: #a9bdd0;
+}
+
+.formula-source {
+    display: block;
+    color: #00e99a;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.activity-list span,
+.goal-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    background: #071729;
+    border-radius: 8px;
+    color: #dce9f5;
+}
+
+.activity-list b,
+.goal-list strong {
+    color: #00e99a;
+}
+
+.goal-list {
+    display: grid;
+    gap: 10px;
+}
+
+.weight-form {
+    display: flex;
+    align-items: end;
+    gap: 18px;
+}
+
+.weight-form .form-field {
+    flex: 1;
+}
+
+.weight-form button {
+    margin-top: 15;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    margin-top: 25px;
+    min-height: 250px;
+}
+
+.references ul {
+    padding-left: 22px;
+    line-height: 2;
+    color: #c3d3e0;
+}
+
+.references a {
+    color: #62ffc0;
+    text-decoration: none;
+}
+
+.references a:hover {
+    text-decoration: underline;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #a9bdd0;
+}
+
+.site-footer h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.site-footer small {
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .formula-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .formula-number {
+        font-size: 23px;
+    }
+
+    .formulas-header h2 {
+        font-size: 24px;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .weight-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .weight-form button {
+        width: 100%;
+    }
+
+    .form-actions button {
+        margin: 15px;
+        min-width: 0;
+    }
+}
+
+
+
+/* SECCION FORMULAS */
+
+.formulas {
+    width: 100%;
+    padding: 70px 20px;
+    background: #0b1220;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.formulas-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.formulas-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.formulas-tag {
+    color: #38d996;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.formulas-header h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+.formulas-header p {
+    color: #a6b1c2;
+    line-height: 1.7;
+}
+
+.formula-card {
+    display: flex;
+    gap: 25px;
+    padding: 28px;
+    margin-bottom: 20px;
+    background: #151f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.formula-card:hover {
+    transform: translateY(-4px);
+    border-color: #38d996;
+}
+
+.formula-number {
+    color: #38d996;
+    font-size: 25px;
+    font-weight: bold;
+    min-width: 40px;
+}
+
+.formula-content {
+    flex: 1;
+}
+
+.formula-content h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+    color: #ffffff;
+}
+
+.formula-content p {
+    color: #b5c0d0;
+    line-height: 1.7;
+}
+
+.formula-box {
+    background: #0b1524;
+    border-left: 4px solid #38d996;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.formula-box strong {
+    color: #38d996;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.formula-box p {
+    color: #ffffff;
+    font-weight: 600;
+    margin: 8px 0 15px;
+}
+
+.formula-box small {
+    color: #91a0b5;
+}
+
+.formula-source {
+    color: #38d996;
+    font-size: 13px;
+}
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.activity-list span {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #202d40;
+    border-radius: 8px;
+    color: #cbd5e1;
+}
+
+.activity-list b {
+    color: #38d996;
+}
+
+.goal-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.goal-list div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #202d40;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.goal-list span {
+    color: #cbd5e1;
+}
+
+.goal-list strong {
+    color: #38d996;
+}
+
+.references {
+    margin-top: 45px;
+    padding: 28px;
+    background: #151f30;
+    border-radius: 16px;
+    border: 1px solid #26364a;
+}
+
+.references h3 {
+    color: #38d996;
+    margin-top: 0;
+}
+
+.references ul {
+    padding-left: 20px;
+}
+
+.references li {
+    color: #b5c0d0;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.references a {
+    color: #38d996;
+    text-decoration: none;
+}
+
+.references a:hover {
+    text-decoration: underline;
+}
+
+.formulas-footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #718096;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .formulas {
+        padding: 45px 15px;
+    }
+
+    .formulas-header h2 {
+        font-size: 28px;
+    }
+
+    .formula-card {
+        padding: 20px 15px;
+        gap: 12px;
+    }
+
+    .formula-number {
+        font-size: 19px;
+        min-width: 30px;
+    }
+
+    .formula-content h3 {
+        font-size: 18px;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-list div {
+        flex-wrap: wrap;
+    }
+}
+
+/*** imagen **/
+
+.hero {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #0b1220;
+    text-align: center;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 12, 20, 0.90),
+        rgba(5, 12, 20, 0.55),
+        rgba(5, 12, 20, 0.85)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+}
+
+.brand-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 900;
+    color: white;
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+.hero h1 span {
+    color: #38d996;
+}
+
+.hero-subtitle {
+    color: #38d996;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.hero-description {
+    color: #ffffff;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================================
+   FITCONTROL - IDENTIDAD SPORT GYM
+   PALETA: ROJO, NEGRO Y BLANCO
+   ========================================= */
+
+:root {
+    --background: #090909;
+    --panel: #171717;
+    --panel-dark: #101010;
+    --green: #e50914;
+    --green-light: #ff3038;
+    --blue: #e50914;
+    --yellow: #ff3038;
+    --purple: #b50912;
+    --text: #ffffff;
+    --muted: #bdbdbd;
+}
+
+/* FONDO GENERAL */
+
+body {
+    background:
+        radial-gradient(ellipse at top left, #292929 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #35080b 0%, transparent 40%),
+        #090909;
+    color: #ffffff;
+}
+
+/* ENCABEZADOS */
+
+header h1 {
+    background: linear-gradient(90deg, #ffffff, #e50914);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+h2,
+.section-heading h2 {
+    color: #ff3038;
+}
+
+/* HERO */
+
+.hero {
+    background: #090909;
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.92),
+        rgba(15, 15, 15, 0.65),
+        rgba(0, 0, 0, 0.90)
+    );
+}
+
+.hero h1 span,
+.site-footer h2 span {
+    color: #e50914;
+}
+
+.hero-subtitle,
+.formulas-tag,
+.formula-number,
+.formula-source {
+    color: #ff3038;
+}
+
+/* PANELES */
+
+.panel {
+    background: linear-gradient(145deg, #202020, #111111);
+    border: 1px solid #383838;
+}
+
+.panel:hover {
+    box-shadow: 0 15px 40px rgba(229, 9, 20, 0.12);
+}
+
+/* FORMULARIOS */
+
+input,
+select {
+    background: #101010;
+    color: #ffffff;
+    border: 1px solid #444444;
+}
+
+input:focus,
+select:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18);
+}
+
+label {
+    color: #eeeeee;
+}
+
+/* BOTONES */
+
+button {
+    background: linear-gradient(90deg, #b50912, #ed1c24);
+    color: #ffffff;
+    box-shadow: 0 5px 20px rgba(229, 9, 20, 0.25);
+}
+
+button:hover {
+    background: linear-gradient(90deg, #ed1c24, #ff3038);
+    color: #ffffff;
+    box-shadow: 0 8px 28px rgba(229, 9, 20, 0.4);
+}
+
+/* TARJETAS DE RESULTADOS */
+
+.card {
+    background: linear-gradient(145deg, #222222, #111111);
+    border: 1px solid #444444;
+}
+
+.card:nth-child(1),
+.card-blue {
+    background: linear-gradient(145deg, #292929, #151515);
+    border-color: #e50914;
+    color: white;
+}
+
+.card:nth-child(2),
+.card-green {
+    background: linear-gradient(145deg, #303030, #151515);
+    border-color: #b50912;
+}
+
+.card:nth-child(3),
+.card-orange {
+    background: linear-gradient(145deg, #292929, #151515);
+    border-color: #777777;
+}
+
+.card:nth-child(4),
+.card-purple {
+    background: linear-gradient(145deg, #303030, #151515);
+    border-color: #e50914;
+}
+
+.card p {
+    color: #ff3038;
+}
+
+/* MACRONUTRIENTES */
+
+.macro {
+    background: #151515;
+    border-color: #383838;
+}
+
+.proteina,
+.carbo,
+.grasa {
+    border-bottom-color: #e50914;
+}
+
+.macro p {
+    color: #ffffff;
+}
+
+/* FÓRMULAS */
+
+.formulas {
+    background: #0c0c0c;
+    color: #ffffff;
+}
+
+.formula-card,
+.references {
+    background: #171717;
+    border: 1px solid #383838;
+}
+
+.formula-card:hover {
+    border-color: #e50914;
+}
+
+.formula-box {
+    background: #101010;
+    border-color: #e50914;
+}
+
+.formula-box strong,
+.formula-box p,
+.formula-number,
+.formula-source {
+    color: #ff3038;
+}
+
+.activity-list span,
+.goal-list div {
+    background: #222222;
+}
+
+.activity-list b,
+.goal-list strong {
+    color: #ff3038;
+}
+
+.references a {
+    color: #ff3038;
+}
+
+/* PIE DE PÁGINA */
+
+.site-footer {
+    background: #050505;
+    color: #bdbdbd;
+}
+
+.site-footer h2 {
+    color: #ffffff;
+}
+
+/* BARRA DE DESPLAZAMIENTO */
+
+::-webkit-scrollbar-track {
+    background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff3038;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .panel {
+        background: #171717;
+    }
+}
+
+
+
+        body {
+            background: #090909;
+            color: #fff;
+        }
+
+        .fc-nav {
+            background: #080808;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #e50914;
+        }
+
+        .fc-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .fc-logo span {
+            color: #e50914;
+        }
+
+        .fc-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .fc-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .fc-links a:hover {
+            color: #e50914;
+        }
+
+        .fc-hero {
+            min-height: 570px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .fc-hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .fc-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(0,0,0,.94),
+                rgba(0,0,0,.65),
+                rgba(0,0,0,.25)
+            );
+        }
+
+        .fc-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 70px 9%;
+            max-width: 850px;
+        }
+
+        .fc-tag {
+            color: #ed1c24;
+            font-weight: 900;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .fc-hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(45px, 8vw, 85px);
+            font-weight: 700;
+            line-height: 1.05;
+            color: white;
+            margin: 18px 0;
+        }
+
+        .fc-hero h1 span {
+            color: #ed1c24;
+        }
+
+        .fc-hero p {
+            color: #ddd;
+            font-size: 18px;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .fc-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 15px 30px;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .fc-button:hover {
+            background: white;
+            color: #e50914;
+            transform: translateY(-3px);
+        }
+
+        .fc-section {
+            padding: 65px 20px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .fc-section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .fc-section-title span {
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .fc-section-title h2 {
+            color: black;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(30px, 5vw, 43px);
+            margin-top: 10px;
+        }
+
+        .fc-section-title p {
+            color: #aaa;
+        }
+
+        #authSection {
+            max-width: 620px;
+            margin: 55px auto;
+            padding: 0 18px;
+        }
+
+        #authSection .panel {
+            background: #171717;
+            border: 1px solid #393939;
+            border-top: 4px solid #e50914;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        #authSection h1 {
+            font-family: 'Oswald', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        #authSection h2 {
+            color: #ed1c24;
+            margin-top: 20px;
+        }
+
+        #authSection p {
+            color: #bbb;
+        }
+
+        #authSection input {
+            margin-bottom: 16px;
+        }
+
+        #authSection button {
+            width: 100%;
+        }
+
+        #authSection a {
+            text-decoration: none;
+        }
+
+        #authSection [id="showRegister"],
+        #authSection [id="showLogin"] {
+            width: auto;
+            padding: 8px 15px;
+            margin: 5px;
+        }
+
+        .fc-panel {
+            background: #171717;
+            border: 1px solid #383838;
+            border-top: 3px solid #e50914;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .fc-panel h2 {
+            color: #ed1c24;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .fc-panel p {
+            color: #aaa;
+        }
+
+        .fc-results .card {
+            background: #191919;
+            border: 1px solid #e50914;
+            border-radius: 12px;
+        }
+
+        .fc-results .card h3 {
+            color: #ddd;
+        }
+
+        .fc-results .card p {
+            color: #ed1c24;
+        }
+
+        .fc-macros .macro {
+            background: #191919;
+            border: 1px solid #444;
+            border-bottom: 4px solid #e50914;
+            border-radius: 12px;
+        }
+
+        .fc-macros .macro h3 {
+            color: white;
+        }
+
+        .fc-macros .macro p {
+            color: #ed1c24;
+        }
+
+        .fc-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .fc-info-card {
+            background: #171717;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .fc-info-card i {
+            font-size: 35px;
+            color: #e50914;
+            margin-bottom: 15px;
+        }
+
+        .fc-info-card h3 {
+            color: white;
+        }
+
+        .fc-info-card p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .fc-footer {
+            background: #050505;
+            border-top: 2px solid #e50914;
+            text-align: center;
+            padding: 35px 15px;
+            color: #aaa;
+        }
+
+        .fc-footer h2 {
+            color: white;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 3px;
+        }
+
+        .fc-footer span {
+            color: #e50914;
+        }
+
+        .fc-footer p {
+            color: #aaa;
+        }
+
+        .fc-footer small {
+            color: #777;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 700px) {
+            .fc-nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .fc-links {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .fc-hero {
+                min-height: 450px;
+            }
+
+            .fc-hero-content {
+                padding: 45px 22px;
+            }
+
+            .fc-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #authSection .panel,
+            .fc-panel {
+                padding: 20px;
+            }
+        }
+
+
+/* progreso peso */
+        .progreso-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .progreso-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+            margin-bottom: 30px;
+        }
+
+        .progreso-card h2 {
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .peso-input {
+            max-width: 350px;
+        }
+
+        .grafico-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+
+        .btn-volver {
+            margin-bottom: 25px;
+        }
+
+        #mensaje {
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .progreso-card {
+                padding: 18px;
+            }
+
+            .grafico-container {
+                height: 280px;
+            }
+        }
+    
+
+
+/* CATALOGO DE EJERCICIOS */
+
+
+/* Lista numerada de ejercicios */
+#listaRutinas .card ul {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    padding: 12px 12px 12px 38px;
+    margin-top: 8px;
+    border-left: 3px solid #e50914;
+
+    list-style-type: decimal;
+    text-align: left;
+}
+
+#listaRutinas .card ul li {
+    color: #eeeeee !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.8;
+    padding: 3px 0;
+    text-align: left;
+}
+
+#listaRutinas .card ul li::marker {
+    color: #ff555d;
+    font-weight: 800;
+}
+
+
+/* Columnas generadas por Bootstrap */
+#listaEjercicios > * {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Tarjetas */
+#listaEjercicios .card {
+    height: 100%;
+    min-height: 0;
+    background: linear-gradient(145deg, #202020, #111111) !important;
+    border: 1px solid #383838 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    text-align: left !important;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .22);
+    transition: .25s ease;
+}
+
+/* Efecto al pasar el ratón */
+#listaEjercicios .card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914 !important;
+    box-shadow: 0 9px 22px rgba(229, 9, 20, .16);
+}
+
+/* Cuerpo de la tarjeta */
+#listaEjercicios .card-body {
+    padding: 17px !important;
+    color: #ffffff !important;
+}
+
+/* Títulos */
+#listaEjercicios .card-title,
+#listaEjercicios .card h3,
+#listaEjercicios .card h4,
+#listaEjercicios .card h5 {
+    color: #ffffff !important;
+    font-family: 'Roboto', sans-serif;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.35;
+    margin-bottom: 12px !important;
+}
+
+/* Descripciones y datos */
+#listaEjercicios .card p {
+    color: #bfc3c9 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.6;
+    margin-bottom: 7px !important;
+}
+
+/* Etiquetas destacadas */
+#listaEjercicios .card strong {
+    color: #ff555d !important;
+    font-weight: 700;
+}
+
+/* Imágenes, si las tarjetas las incluyen */
+#listaEjercicios .card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+/* Etiquetas de personalizado */
+#listaEjercicios .badge {
+    font-size: 10px !important;
+    font-weight: 700;
+    padding: 5px 9px !important;
+    border-radius: 20px !important;
+}
+
+/* Botones de las tarjetas */
+#listaEjercicios .card button {
+    width: auto !important;
+    padding: 7px 12px !important;
+    margin: 10px 5px 0 0 !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    box-shadow: none !important;
+    transition: .2s ease;
+}
+
+#listaEjercicios .card button:hover {
+    transform: translateY(-2px);
+}
+
+/* Botones Bootstrap */
+#listaEjercicios .btn-primary {
+    background: #1769aa !important;
+    border-color: #318bd4 !important;
+    color: white !important;
+}
+
+#listaEjercicios .btn-danger {
+    background: #b91c2b !important;
+    border-color: #ed3948 !important;
+    color: white !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #listaEjercicios {
+        grid-template-columns: 1fr;
+        gap: 13px !important;
+    }
+
+    #listaEjercicios .card-body {
+        padding: 14px !important;
+    }
+}
+
+
+
+/*    SECCIÓN DE RUTINAS */
+
+/* Panel principal */
+#rutinas {
+    background: white;
+    border: 1px solid #3b3b3b;
+    border-top: 3px solid #e50914;
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+/* Títulos */
+#rutinas h2,
+#rutinas h3,
+#rutinas h4,
+#rutinas h5 {
+    color: black;
+}
+
+/* Texto descriptivo */
+#rutinas p {
+    color: #c4c4c4;
+}
+
+/* Etiquetas */
+#rutinas label {
+    color: #eeeeee !important;
+}
+
+/* Campos del formulario */
+#rutinas input:not([type="checkbox"]),
+#rutinas select,
+#rutinas textarea {
+    background: #101010 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+    border-radius: 8px;
+}
+
+#rutinas input:focus,
+#rutinas select:focus,
+#rutinas textarea:focus {
+    border-color: #e50914 !important;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, .18) !important;
+}
+
+/* Casillas de días */
+#rutinas input[type="checkbox"] {
+    width: auto !important;
+    accent-color: #e50914;
+}
+
+/* Tarjetas de rutinas */
+#listaRutinas .card {
+    background: linear-gradient(145deg, #242424, #121212) !important;
+    color: #ffffff !important;
+    border: 1px solid #454545 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .3);
+    transition: .25s ease;
+}
+
+#listaRutinas .card:hover {
+    transform: translateY(-4px);
+    border-color: #e50914 !important;
+    box-shadow: 0 8px 22px rgba(229, 9, 20, .16);
+}
+
+/* Interior de las tarjetas */
+#listaRutinas .card-body {
+    padding: 20px !important;
+    color: #ffffff !important;
+}
+
+/* Nombre de la rutina */
+#listaRutinas .card-title {
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* Información de la rutina */
+#listaRutinas .card p {
+    color: #c9c9c9 !important;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Lista de ejercicios */
+#listaRutinas .card ul,
+#listaRutinas .card li {
+    color: #e0e0e0 !important;
+    font-size: 12px;
+}
+
+/* Destacar pesos y repeticiones */
+#listaRutinas .card strong {
+    color: #ff555d !important;
+}
+
+/* Botones de las tarjetas */
+#listaRutinas .card button,
+#listaRutinas .card .btn {
+    background: linear-gradient(135deg, #e50914, #a8000a) !important;
+    color: #ffffff !important;
+    border: 1px solid #ff303b !important;
+    border-radius: 7px !important;
+    padding: 7px 13px !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+#listaRutinas .card button:hover,
+#listaRutinas .card .btn:hover {
+    background: #ff202b !important;
+    transform: translateY(-2px);
+}
+
+/* Botones de la sección */
+#rutinas .btn-primary,
+#rutinas .btn-success {
+    background: linear-gradient(135deg, #e50914, #a8000a) !important;
+    border: 1px solid #ff303b !important;
+    color: #ffffff !important;
+}
+
+#rutinas .btn-primary:hover,
+#rutinas .btn-success:hover {
+    background: #ff202b !important;
+    box-shadow: 0 5px 15px rgba(229, 9, 20, .25);
+}
+
+/* Botón secundario */
+#rutinas .btn-secondary {
+    background: #333333 !important;
+    border: 1px solid #666666 !important;
+    color: #ffffff !important;
+}
+
+/* Botón añadir ejercicio */
+#rutinas .btn-outline-primary {
+    color: #ff555d !important;
+    border-color: #e50914 !important;
+    background: transparent !important;
+}
+
+#rutinas .btn-outline-primary:hover {
+    background: #e50914 !important;
+    color: #ffffff !important;
+}
+
+/* Filas de ejercicios dentro del formulario */
+#ejerciciosRutina .ejercicio-rutina {
+    background: #191919 !important;
+    border: 1px solid #444444 !important;
+    border-left: 3px solid #e50914 !important;
+    border-radius: 10px;
+    padding: 15px !important;
+}
+
+/* Mensajes */
+#mensajeRutinas.text-success {
+    color: #ff555d !important;
+}
+
+#mensajeRutinas.text-danger {
+    color: #ff555d !important;
+}
