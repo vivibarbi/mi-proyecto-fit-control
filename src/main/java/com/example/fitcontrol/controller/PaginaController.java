@@ -11,8 +11,4 @@ public class PaginaController {
         return "forward:/index.html";
     }
 
-    /*@GetMapping("/calculadora")
-    public String calculadora() {
-        return "calculadora";
-    }*/
 }

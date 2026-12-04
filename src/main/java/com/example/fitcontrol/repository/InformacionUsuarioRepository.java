@@ -1,4 +1,3 @@
-
 package com.example.fitcontrol.repository;
 
 import com.example.fitcontrol.model.InformacionUsuario;

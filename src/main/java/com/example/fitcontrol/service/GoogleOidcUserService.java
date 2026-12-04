@@ -6,10 +6,8 @@ import com.example.fitcontrol.repository.UsuarioRepository;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
-import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class GoogleOidcUserService extends OidcUserService {
@@ -21,7 +19,6 @@ public class GoogleOidcUserService extends OidcUserService {
     }
 
     @Override
-    @Transactional
     public OidcUser loadUser(OidcUserRequest userRequest)
             throws OAuth2AuthenticationException {
 

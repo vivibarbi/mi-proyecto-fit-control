@@ -7,7 +7,6 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/fitness")
 public class FitnessController {
-//Este controlador recibirá los datos enviados desde el frontend.
 
     private final FitnessService fitnessService;
 
