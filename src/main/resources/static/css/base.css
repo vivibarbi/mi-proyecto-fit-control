@@ -1,0 +1,41 @@
+/* FITCONTROL · Estilos compartidos */
+:root{--fc-bg:#090909;--fc-surface:#171717;--fc-surface-2:#202020;--fc-text:#f5f5f5;--fc-muted:#aaa;--fc-red:#e50914;--fc-red-light:#ff3038;--fc-border:#383838;--fc-font:'Inter',Arial,sans-serif;--fc-heading:'Oswald',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fc-bg);color:var(--fc-text);font-family:var(--fc-font);line-height:1.6}
+img{max-width:100%}
+a{color:var(--fc-red-light)}
+h1,h2,h3,h4,h5{font-family:var(--fc-heading);line-height:1.2}
+button,input,select,textarea{font:inherit}
+button,.btn-primary,.btn-success{cursor:pointer}
+[hidden],.hidden{display:none!important}
+.fc-nav{background:#080808;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--fc-red)}
+.fc-logo{font-family:var(--fc-heading);font-size:27px;font-weight:700;letter-spacing:2px;color:#fff;text-decoration:none}
+.fc-logo span,.fc-footer span{color:var(--fc-red)}
+.fc-links{display:flex;gap:25px;flex-wrap:wrap}
+.fc-links a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;transition:color .2s}
+.fc-links a:hover{color:var(--fc-red-light)}
+.fc-hero{min-height:420px;position:relative;display:flex;align-items:center;overflow:hidden;background:#111}
+.fc-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.65),rgba(0,0,0,.25))}
+.fc-hero-content{position:relative;z-index:1;padding:60px 9%;max-width:850px}
+.fc-tag{color:var(--fc-red-light);font-weight:900;letter-spacing:4px;font-size:13px}
+.fc-hero h1{font-size:clamp(42px,7vw,78px);font-weight:700;color:#fff;margin:18px 0}
+.fc-hero h1 span{color:var(--fc-red-light)}
+.fc-hero p{color:#ddd;font-size:18px;max-width:550px}
+.fc-button{display:inline-block;margin-top:22px;padding:13px 26px;background:var(--fc-red);color:#fff;text-decoration:none;border-radius:5px;font-weight:800;transition:.2s}
+.fc-button:hover{background:#fff;color:var(--fc-red);transform:translateY(-2px)}
+.fc-section,.progreso-container{width:min(1150px,100% - 32px);margin:0 auto;padding:55px 0}
+.fc-section-title{text-align:center;margin-bottom:30px}
+.fc-section-title>span{color:var(--fc-red);font-size:12px;font-weight:900;letter-spacing:3px}
+.fc-section-title h1,.fc-section-title h2{color:#fff;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.fc-section-title p{color:var(--fc-muted)}
+.fc-panel,.panel,.progreso-card,.formula-card,.references{background:var(--fc-surface);border:1px solid var(--fc-border);border-top:3px solid var(--fc-red);border-radius:12px;padding:28px;color:var(--fc-text)}
+.fc-panel h2,.panel h2{color:var(--fc-red-light)}
+label,.form-label{color:#eee}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.form-control,.form-select{background:#101010;color:#fff;border:1px solid #444;border-radius:7px}
+input:focus,select:focus,textarea:focus,.form-control:focus,.form-select:focus{background:#101010;color:#fff;border-color:var(--fc-red);box-shadow:0 0 0 3px rgba(229,9,20,.18)}
+button:not(.btn-close),.fc-panel button,.panel button{border-radius:7px}
+.fc-footer{background:#050505;border-top:2px solid var(--fc-red);text-align:center;padding:35px 15px;color:#aaa}
+.fc-footer h2{color:#fff}
+@media(max-width:700px){.fc-nav{flex-direction:column;gap:12px}.fc-links{gap:12px;justify-content:center}.fc-hero{min-height:390px}.fc-hero-content{padding:42px 22px}.fc-panel,.panel,.progreso-card{padding:19px}}
