@@ -1,0 +1,8 @@
+/* Archivo principal de estilos FITCONTROL.
+   Orden de carga: variables, base, estructura, componentes, páginas y responsive. */
+@import url("/css/variables.css");
+@import url("/css/reset.css");
+@import url("/css/layout.css");
+@import url("/css/components.css");
+@import url("/css/pages/entrenamiento-en-vivo.css");
+@import url("/css/responsive.css");
